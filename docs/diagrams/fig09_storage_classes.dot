@@ -1,0 +1,17 @@
+digraph G {
+graph [fontname="Liberation Sans", fontsize=11, dpi=220, bgcolor="white", pad=0.15];
+node [fontname="Liberation Sans", fontsize=10];
+edge [fontname="Liberation Sans", fontsize=9];
+rankdir=LR; nodesep=0.5; ranksep=1.0;
+JsonTaskRepository [shape=plain, label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4"><tr><td bgcolor="#EEF3F8"><b>JsonTaskRepository</b></td></tr><tr><td><table border="0" cellborder="0" cellspacing="0" cellpadding="1"><tr><td align="left">+ path: Path</td></tr><tr><td align="left">SCHEMA_VERSION: int = 2 {readOnly}</td></tr></table></td></tr><tr><td><table border="0" cellborder="0" cellspacing="0" cellpadding="1"><tr><td align="left">+ load(): TaskCollection</td></tr><tr><td align="left">+ save(collection)</td></tr><tr><td align="left">- _restrict(path, mode)</td></tr><tr><td align="left">default_data_file(): Path  «module function»</td></tr></table></td></tr></table>>];
+TaskRepository [shape=plain, label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4"><tr><td bgcolor="#F2F2F2">&laquo;interface&raquo;<br/><i><b>TaskRepository</b></i></td></tr><tr><td><table border="0" cellborder="0" cellspacing="0" cellpadding="1"><tr><td align="left">+ load(): TaskCollection</td></tr><tr><td align="left">+ save(collection)</td></tr></table></td></tr></table>>];
+TaskCollection [shape=plain, label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4"><tr><td bgcolor="#F2F2F2"><b>TaskCollection</b></td></tr></table>>];
+Task [shape=plain, label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4"><tr><td bgcolor="#F2F2F2"><b>Task</b></td></tr><tr><td><table border="0" cellborder="0" cellspacing="0" cellpadding="1"><tr><td align="left">+ to_dict(): dict</td></tr><tr><td align="left">+ from_dict(data): Task</td></tr></table></td></tr></table>>];
+StorageError [shape=plain, label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4"><tr><td bgcolor="#F2F2F2"><b>StorageError</b></td></tr></table>>];
+JsonTaskRepository -> TaskRepository [arrowhead=empty, style=dashed];
+JsonTaskRepository -> TaskCollection [arrowhead=vee, style=dashed, label="«create»"];
+JsonTaskRepository -> Task [arrowhead=vee, style=dashed, label="serialises"];
+JsonTaskRepository -> StorageError [arrowhead=vee, style=dashed, label="«throws»"];
+note [shape=note, fontsize=9, label="Grey classes belong to\nthe core package."];
+
+}

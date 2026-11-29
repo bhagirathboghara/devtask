@@ -1,0 +1,18 @@
+digraph G {
+graph [fontname="Liberation Sans", fontsize=11, dpi=220, bgcolor="white", pad=0.15];
+node [fontname="Liberation Sans", fontsize=10];
+edge [fontname="Liberation Sans", fontsize=9];
+rankdir=LR; nodesep=0.45; ranksep=0.9;
+TaskCollection [shape=plain, label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4"><tr><td bgcolor="#EEF3F8"><b>TaskCollection</b></td></tr><tr><td><table border="0" cellborder="0" cellspacing="0" cellpadding="1"><tr><td align="left">nextId: Integer</td></tr></table></td></tr></table>>];
+Task [shape=plain, label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4"><tr><td bgcolor="#EEF3F8"><b>Task</b></td></tr><tr><td><table border="0" cellborder="0" cellspacing="0" cellpadding="1"><tr><td align="left">id: Integer</td></tr><tr><td align="left">title: String</td></tr><tr><td align="left">description: String</td></tr><tr><td align="left">tags: String [*]</td></tr><tr><td align="left">createdAt: DateTime</td></tr><tr><td align="left">updatedAt: DateTime</td></tr><tr><td align="left">activeTimer: DateTime [0..1]</td></tr></table></td></tr></table>>];
+TimeEntry [shape=plain, label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4"><tr><td bgcolor="#EEF3F8"><b>TimeEntry</b></td></tr><tr><td><table border="0" cellborder="0" cellspacing="0" cellpadding="1"><tr><td align="left">start: DateTime</td></tr><tr><td align="left">end: DateTime</td></tr><tr><td align="left">/seconds: Integer</td></tr></table></td></tr></table>>];
+ContextSnapshot [shape=plain, label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4"><tr><td bgcolor="#EEF3F8"><b>ContextSnapshot</b></td></tr><tr><td><table border="0" cellborder="0" cellspacing="0" cellpadding="1"><tr><td align="left">savedAt: DateTime</td></tr><tr><td align="left">files: String [*]</td></tr><tr><td align="left">notes: String</td></tr><tr><td align="left">url: String</td></tr></table></td></tr></table>>];
+Status [shape=plain, label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4"><tr><td bgcolor="#EEF3F8">&laquo;enumeration&raquo;<br/><b>Status</b></td></tr><tr><td><table border="0" cellborder="0" cellspacing="0" cellpadding="1"><tr><td align="left">TODO</td></tr><tr><td align="left">IN_PROGRESS</td></tr><tr><td align="left">REVIEW</td></tr><tr><td align="left">DONE</td></tr></table></td></tr></table>>];
+Priority [shape=plain, label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4"><tr><td bgcolor="#EEF3F8">&laquo;enumeration&raquo;<br/><b>Priority</b></td></tr><tr><td><table border="0" cellborder="0" cellspacing="0" cellpadding="1"><tr><td align="left">CRITICAL</td></tr><tr><td align="left">HIGH</td></tr><tr><td align="left">MEDIUM</td></tr><tr><td align="left">LOW</td></tr></table></td></tr></table>>];
+TaskCollection -> Task [dir=back, arrowtail=diamond, headlabel="  0..*", taillabel="1  ", label="contains"];
+Task -> TimeEntry [dir=back, arrowtail=diamond, headlabel="  0..*", taillabel="1  ", label="timeLog"];
+Task -> ContextSnapshot [dir=back, arrowtail=diamond, headlabel="  0..1", taillabel="1  ", label="context"];
+Task -> Status [arrowhead=vee, label="status", headlabel="1  "];
+Task -> Priority [arrowhead=vee, label="priority", headlabel="1  "];
+
+}

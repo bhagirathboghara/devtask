@@ -1,0 +1,14 @@
+digraph G {
+graph [fontname="Liberation Sans", fontsize=11, dpi=220, bgcolor="white", pad=0.15];
+node [fontname="Liberation Sans", fontsize=10];
+edge [fontname="Liberation Sans", fontsize=9];
+rankdir=LR; nodesep=0.4; ranksep=0.9;
+c [shape=plain, label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4"><tr><td bgcolor="#EEF3F8"><u>: TaskCollection</u></td></tr><tr><td><table border="0" cellborder="0" cellspacing="0" cellpadding="1"><tr><td align="left">nextId = 3</td></tr></table></td></tr></table>>];
+t1 [shape=plain, label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4"><tr><td bgcolor="#EEF3F8"><u>endpoint : Task</u></td></tr><tr><td><table border="0" cellborder="0" cellspacing="0" cellpadding="1"><tr><td align="left">id = 1</td></tr><tr><td align="left">title = "Implement REST endpoint /orders"</td></tr><tr><td align="left">status = IN_PROGRESS</td></tr><tr><td align="left">priority = HIGH</td></tr><tr><td align="left">activeTimer = null</td></tr></table></td></tr></table>>];
+t2 [shape=plain, label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4"><tr><td bgcolor="#EEF3F8"><u>review : Task</u></td></tr><tr><td><table border="0" cellborder="0" cellspacing="0" cellpadding="1"><tr><td align="left">id = 2</td></tr><tr><td align="left">title = "Review pull request #42"</td></tr><tr><td align="left">status = IN_PROGRESS</td></tr><tr><td align="left">priority = CRITICAL</td></tr><tr><td align="left">activeTimer = 10:30</td></tr></table></td></tr></table>>];
+e [shape=plain, label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4"><tr><td bgcolor="#EEF3F8"><u>: TimeEntry</u></td></tr><tr><td><table border="0" cellborder="0" cellspacing="0" cellpadding="1"><tr><td align="left">start = 09:45</td></tr><tr><td align="left">end = 10:30</td></tr><tr><td align="left">seconds = 2700</td></tr></table></td></tr></table>>];
+s [shape=plain, label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4"><tr><td bgcolor="#EEF3F8"><u>: ContextSnapshot</u></td></tr><tr><td><table border="0" cellborder="0" cellspacing="0" cellpadding="1"><tr><td align="left">savedAt = 10:30</td></tr><tr><td align="left">files = ["auth.py", "middleware.py", "router.py"]</td></tr><tr><td align="left">notes = "Bug likely in token validation"</td></tr><tr><td align="left">url = "https://docs.example.com/auth"</td></tr></table></td></tr></table>>];
+c -> t1 [arrowhead=none]; c -> t2 [arrowhead=none];
+t1 -> e [arrowhead=none, label="timeLog"]; t1 -> s [arrowhead=none, label="context"];
+
+}

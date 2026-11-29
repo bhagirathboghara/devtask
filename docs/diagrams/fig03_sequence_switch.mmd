@@ -1,0 +1,26 @@
+sequenceDiagram
+    participant Dev as Developer
+    participant App as :DevTaskApp
+    participant Mgr as :TaskManager
+    participant T1 as paused:Task
+    participant T2 as target:Task
+    participant Repo as :JsonTaskRepository
+    participant Out as :DisplayManager
+    Dev->>App: switch 2 -n "note"
+    App->>Mgr: create(repository)
+    Mgr->>Repo: load()
+    Repo-->>Mgr: TaskCollection
+    App->>Mgr: switch_to(2, files, notes, url)
+    Mgr->>Mgr: active_task()
+    opt a timer is running
+        Mgr->>T1: stop_timer(now)
+        T1-->>Mgr: seconds
+        opt context data given
+            Mgr->>T1: save_context(snapshot)
+        end
+    end
+    Mgr->>T2: start_timer(now)
+    Mgr->>Repo: save(collection)
+    Mgr-->>App: SwitchResult
+    App->>Out: success(...), context(target.context)
+    Out-->>Dev: paused task, resumed task, saved context

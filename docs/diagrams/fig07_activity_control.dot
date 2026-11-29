@@ -1,0 +1,26 @@
+digraph G {
+graph [fontname="Liberation Sans", fontsize=11, dpi=220, bgcolor="white", pad=0.15];
+node [fontname="Liberation Sans", fontsize=10];
+edge [fontname="Liberation Sans", fontsize=9];
+rankdir=TB; nodesep=0.45; ranksep=0.32; node [fontsize=13]; edge [fontsize=11.5];
+i [shape=circle, style=filled, fillcolor=black, label="", width=0.18];
+f [shape=doublecircle, style=filled, fillcolor=black, label="", width=0.14];
+parse [shape=box, style="rounded,filled", fillcolor="#EEF3F8", label="Parse arguments (CommandParser)"];
+d1 [shape=diamond, label="", width=0.35, height=0.35];
+help [shape=box, style="rounded,filled", fillcolor="#EEF3F8", label="Print help"];
+load [shape=box, style="rounded,filled", fillcolor="#EEF3F8", label="Load task collection (JsonTaskRepository)"];
+d2 [shape=diamond, label="", width=0.35, height=0.35];
+handler [shape=box, style="rounded,filled", fillcolor="#EEF3F8", label="Run command handler (TaskManager)"];
+d3 [shape=diamond, label="", width=0.35, height=0.35];
+save [shape=box, style="rounded,filled", fillcolor="#EEF3F8", label="Save collection atomically"];
+out [shape=box, style="rounded,filled", fillcolor="#EEF3F8", label="Print result (DisplayManager)"];
+err [shape=box, style="rounded,filled", fillcolor="#EEF3F8", label="Print error message"];
+m [shape=diamond, label="", width=0.35, height=0.35];
+i -> parse; parse -> d1;
+d1 -> help [label="[no command]"]; d1 -> load [label="[command given]"];
+load -> d2; d2 -> handler [label="[file readable]"]; d2 -> err [label="[StorageError]"];
+handler -> d3; d3 -> save [label="[state changed]"]; d3 -> out [label="[read only]"];
+d3 -> err [label="[DevTaskError]"];
+save -> out; out -> m [label="exit code 0"]; err -> m [label="exit code 1"]; help -> m [label="exit code 0"]; m -> f;
+
+}

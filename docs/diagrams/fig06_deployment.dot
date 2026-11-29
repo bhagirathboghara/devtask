@@ -1,0 +1,18 @@
+digraph G {
+graph [fontname="Liberation Sans", fontsize=11, dpi=220, bgcolor="white", pad=0.15];
+node [fontname="Liberation Sans", fontsize=10];
+edge [fontname="Liberation Sans", fontsize=9];
+rankdir=TB; compound=true; nodesep=0.5; ranksep=0.75; graph [fontsize=12]; node [fontsize=13]; edge [fontsize=11.5];
+subgraph cluster_pc { label=<&laquo;device&raquo;<br/><b>Developer workstation</b> (Linux, macOS or Windows)>; style=filled; fillcolor="#F2F2F2";
+  term [shape=box3d, style=filled, fillcolor=white, label=<&laquo;executionEnvironment&raquo;<br/><b>Terminal / shell</b>>];
+  subgraph cluster_py { label=<&laquo;executionEnvironment&raquo;<br/><b>Python 3.8+ interpreter</b>>; style=filled; fillcolor=white;
+    art [shape=note, style=filled, fillcolor="#EEF3F8", label=<&laquo;artifact&raquo;<br/><b>devtask</b> package<br/>(cli, core, storage)>];
+  }
+  subgraph cluster_fs { label=<&laquo;executionEnvironment&raquo;<br/><b>Local file system</b>>; style=filled; fillcolor=white;
+    data [shape=note, style=filled, fillcolor="#EEF3F8", label=<&laquo;artifact&raquo;<br/><b>~/.devtask/tasks.json</b><br/>(mode 600, directory 700)>];
+  }
+}
+term -> art [arrowhead=none, lhead=cluster_py, label="  starts process\n  (argv, stdout, exit code)"];
+art -> data [arrowhead=none, ltail=cluster_py, lhead=cluster_fs, label="  file I/O\n  (read, atomic replace)"];
+
+}

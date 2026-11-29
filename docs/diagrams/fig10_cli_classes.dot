@@ -1,0 +1,20 @@
+digraph G {
+graph [fontname="Liberation Sans", fontsize=11, dpi=220, bgcolor="white", pad=0.15];
+node [fontname="Liberation Sans", fontsize=10];
+edge [fontname="Liberation Sans", fontsize=9];
+rankdir=LR; nodesep=0.4; ranksep=0.9;
+DevTaskApp [shape=plain, label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4"><tr><td bgcolor="#EEF3F8"><b>DevTaskApp</b></td></tr><tr><td><table border="0" cellborder="0" cellspacing="0" cellpadding="1"><tr><td align="left">- _repository: TaskRepository</td></tr><tr><td align="left">+ display: DisplayManager</td></tr><tr><td align="left">+ parser: CommandParser</td></tr><tr><td align="left">+ manager: TaskManager [0..1]</td></tr><tr><td align="left">- _handlers: Map&lt;str, Handler&gt;</td></tr></table></td></tr><tr><td><table border="0" cellborder="0" cellspacing="0" cellpadding="1"><tr><td align="left">+ run(argv): int</td></tr><tr><td align="left">- _add(args)</td></tr><tr><td align="left">- _list(args)</td></tr><tr><td align="left">- _update(args)</td></tr><tr><td align="left">- _delete(args)</td></tr><tr><td align="left">- _start(args)</td></tr><tr><td align="left">- _stop(args)</td></tr><tr><td align="left">- _switch(args)</td></tr><tr><td align="left">- _ctx_save(args)</td></tr><tr><td align="left">- _ctx_get(args)</td></tr><tr><td align="left">- _export(args)</td></tr><tr><td align="left">main(argv): int  «module function»</td></tr></table></td></tr></table>>];
+CommandParser [shape=plain, label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4"><tr><td bgcolor="#EEF3F8"><b>CommandParser</b></td></tr><tr><td><table border="0" cellborder="0" cellspacing="0" cellpadding="1"><tr><td align="left">- _parser: ArgumentParser</td></tr></table></td></tr><tr><td><table border="0" cellborder="0" cellspacing="0" cellpadding="1"><tr><td align="left">+ parse(argv): Namespace</td></tr><tr><td align="left">+ print_help()</td></tr><tr><td align="left">- _build(): ArgumentParser</td></tr><tr><td align="left">- _context_options(parser)</td></tr></table></td></tr></table>>];
+DisplayManager [shape=plain, label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4"><tr><td bgcolor="#EEF3F8"><b>DisplayManager</b></td></tr><tr><td><table border="0" cellborder="0" cellspacing="0" cellpadding="1"><tr><td align="left">+ stream: TextIO</td></tr><tr><td align="left">+ use_color: bool</td></tr></table></td></tr><tr><td><table border="0" cellborder="0" cellspacing="0" cellpadding="1"><tr><td align="left">+ success(text)</td></tr><tr><td align="left">+ error(text)</td></tr><tr><td align="left">+ line(text)</td></tr><tr><td align="left">+ task_row(task, now, verbose)</td></tr><tr><td align="left">+ task_list(tasks, now, title, verbose)</td></tr><tr><td align="left">+ context(snapshot, indent)</td></tr><tr><td align="left">+ markdown(tasks, now)</td></tr><tr><td align="left">- _paint(text, code): str</td></tr><tr><td align="left">format_duration(seconds): str  «module function»</td></tr></table></td></tr></table>>];
+TaskManager [shape=plain, label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4"><tr><td bgcolor="#F2F2F2"><b>TaskManager</b></td></tr></table>>];
+TaskRepository [shape=plain, label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4"><tr><td bgcolor="#F2F2F2">&laquo;interface&raquo;<br/><i><b>TaskRepository</b></i></td></tr></table>>];
+JsonTaskRepository [shape=plain, label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4"><tr><td bgcolor="#F2F2F2"><b>JsonTaskRepository</b></td></tr></table>>];
+argparse_ArgumentParser [shape=plain, label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4"><tr><td bgcolor="#F2F2F2"><b>argparse.ArgumentParser</b></td></tr></table>>];
+DevTaskApp -> CommandParser [dir=back, arrowtail=diamond, headlabel="1 "];
+DevTaskApp -> DisplayManager [dir=back, arrowtail=diamond, headlabel="1 "];
+DevTaskApp -> TaskManager [arrowhead=vee, label="«create»"];
+DevTaskApp -> TaskRepository [arrowhead=vee];
+DevTaskApp -> JsonTaskRepository [arrowhead=vee, style=dashed, label="default"];
+CommandParser -> argparse_ArgumentParser [arrowhead=vee];
+
+}

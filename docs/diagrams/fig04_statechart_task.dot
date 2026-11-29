@@ -1,0 +1,22 @@
+digraph G {
+graph [fontname="Liberation Sans", fontsize=11, dpi=220, bgcolor="white", pad=0.15];
+node [fontname="Liberation Sans", fontsize=10];
+edge [fontname="Liberation Sans", fontsize=9];
+rankdir=TB; nodesep=0.9; ranksep=0.55; node [fontsize=13]; edge [fontsize=11.5];
+start [shape=circle, style=filled, fillcolor=black, label="", width=0.18];
+gone [shape=doublecircle, style=filled, fillcolor=black, label="", width=0.14];
+todo [shape=box, style="rounded,filled", fillcolor="#EEF3F8", label="todo", margin="0.18,0.1"];
+prog [shape=box, style="rounded,filled", fillcolor="#EEF3F8", label="in-progress", margin="0.18,0.1"];
+rev [shape=box, style="rounded,filled", fillcolor="#EEF3F8", label="review", margin="0.18,0.1"];
+done [shape=box, style="rounded,filled", fillcolor="#EEF3F8", label="done", margin="0.18,0.1"];
+start -> todo [label="add"];
+todo -> prog [label="start / switch\n/ activeTimer := now"];
+prog -> prog [label="stop / log TimeEntry\nstart / activeTimer := now"];
+prog -> rev [label="update(review)"];
+rev -> prog [label="update(in-progress)"];
+rev -> done [label="update(done)\n/ stop running timer"];
+prog -> done [label="update(done)\n/ stop running timer"];
+done -> todo [label="update(todo)\n[reopen]", constraint=false];
+done -> gone [label="delete"];
+
+}

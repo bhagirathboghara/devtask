@@ -1,0 +1,31 @@
+digraph G {
+graph [fontname="Liberation Sans", fontsize=11, dpi=220, bgcolor="white", pad=0.15];
+node [fontname="Liberation Sans", fontsize=10];
+edge [fontname="Liberation Sans", fontsize=9];
+rankdir=TB; compound=true; nodesep=0.5; ranksep=0.8;
+subgraph cluster_cli { label=<<b>cli  (presentation)</b>>; labeljust=l; labelloc=t; style=filled; fillcolor="#EEF3F8";
+  DevTaskApp [shape=component, style=filled, fillcolor=white, label="DevTaskApp"];
+  CommandParser [shape=component, style=filled, fillcolor=white, label="CommandParser"];
+  DisplayManager [shape=component, style=filled, fillcolor=white, label="DisplayManager"];
+}
+subgraph cluster_core { label=<<b>core  (domain logic)</b>>; labeljust=r; labelloc=t; style=filled; fillcolor="#EEF3F8";
+  TaskManager [shape=component, style=filled, fillcolor=white, label="TaskManager"];
+  Task [shape=component, style=filled, fillcolor=white, label="Task"];
+}
+subgraph cluster_core { TaskRepository [shape=box, style=filled, fillcolor=white, label=<&laquo;interface&raquo;<br/>TaskRepository>]; }
+subgraph cluster_storage { label=<<b>storage  (persistence)</b>>; labeljust=l; labelloc=b; style=filled; fillcolor="#EEF3F8";
+  JsonTaskRepository [shape=component, style=filled, fillcolor=white, label="JsonTaskRepository"];
+}
+stdlib [shape=tab, style=filled, fillcolor="#F2F2F2", label="Python standard library\n(argparse, json, datetime, os, tempfile)"];
+DevTaskApp -> CommandParser [arrowhead=vee, style=dashed];
+DevTaskApp -> DisplayManager [arrowhead=vee, style=dashed];
+DevTaskApp -> TaskManager [arrowhead=vee, style=dashed, label=" uses"];
+DisplayManager -> Task [arrowhead=vee, style=dashed, label="   reads"];
+TaskManager -> Task [arrowhead=vee, style=dashed];
+TaskManager -> TaskRepository [arrowhead=vee, style=dashed, label=" requires"];
+JsonTaskRepository -> TaskRepository [arrowhead=empty, style=dashed, label=" realizes", constraint=false];
+DevTaskApp -> JsonTaskRepository [arrowhead=vee, style=dashed, label=" creates"];
+JsonTaskRepository -> stdlib [arrowhead=vee, style=dashed];
+TaskRepository -> JsonTaskRepository [style=invis];
+
+}
